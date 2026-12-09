@@ -54,13 +54,10 @@
     - name: Reboot transactional update systems
       reboot:
         msg: Rebooting the system to apply transactional update changes.
-      when:
-        - firewall_transactional_update_reboot_ok is not none
-        - firewall_transactional_update_reboot_ok | bool
+      when: firewall_transactional_update_reboot_ok | d(false) | bool
 
     - name: Fail if reboot is needed and not set
       fail:
         msg: >
           Reboot is required but not allowed. Please set 'firewall_transactional_update_reboot_ok' to proceed.
-      when:
-        - firewall_transactional_update_reboot_ok is none
+      when: firewall_transactional_update_reboot_ok | d(none) is none
