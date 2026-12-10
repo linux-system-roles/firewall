@@ -156,19 +156,21 @@
               ansible.builtin.set_fact:
                 __invalid_input_tu_reboot_type_failed: true
               when: >-
-                'firewall_transactional_update_reboot_ok must be null or a boolean, got str'
-                in __invalid_input_failure_messages or
-                'firewall_transactional_update_reboot_ok must be null or a boolean, got AnsibleUnicode'
-                in __invalid_input_failure_messages
+                'firewall_transactional_update_reboot_ok must be null or
+                a boolean' in __invalid_input_failure_messages or
+                ("argument 'firewall_transactional_update_reboot_ok'
+                is of type" in __invalid_input_failure_messages and
+                'we were unable to convert to bool' in
+                __invalid_input_failure_messages)
 
         - name: Assert transactional_update_reboot_ok as string failed validation
           ansible.builtin.assert:
             that:
               - __invalid_input_tu_reboot_type_failed | default(false)
             fail_msg: >-
-              tasks/assert_role_vars.yml should reject
-              firewall_transactional_update_reboot_ok when it is a string
-              instead of null or a boolean
+              meta/argument_specs.yml or tasks/assert_role_vars.yml should
+              reject firewall_transactional_update_reboot_ok when it is a
+              string instead of null or a boolean
 
         - name: Assert rejects firewall_transactional_update_reboot_ok as integer
           block:
@@ -181,17 +183,52 @@
               ansible.builtin.set_fact:
                 __invalid_input_tu_reboot_int_failed: true
               when: >-
-                'firewall_transactional_update_reboot_ok must be null or a boolean, got int'
-                in __invalid_input_failure_messages
+                'firewall_transactional_update_reboot_ok must be null or
+                a boolean' in __invalid_input_failure_messages or
+                ("argument 'firewall_transactional_update_reboot_ok'
+                is of type" in __invalid_input_failure_messages and
+                'we were unable to convert to bool' in
+                __invalid_input_failure_messages)
 
         - name: Assert transactional_update_reboot_ok as integer failed validation
           ansible.builtin.assert:
             that:
               - __invalid_input_tu_reboot_int_failed | default(false)
             fail_msg: >-
-              tasks/assert_role_vars.yml should reject
-              firewall_transactional_update_reboot_ok when it is an integer
-              instead of null or a boolean
+              meta/argument_specs.yml or tasks/assert_role_vars.yml should
+              reject firewall_transactional_update_reboot_ok when it is an
+              integer instead of null or a boolean
+
+        # Assisted by OpenCode using model(s) GLM-5.3
+        # Explicit null must behave exactly like unset: argument_specs passes
+        # it through and the role treats it as not set (the role run must
+        # succeed on non-transactional systems, like tests_default.yml).
+        - name: Verify null transactional_update_reboot_ok behaves like unset
+          block:
+            - name: Run role with null transactional_update_reboot_ok
+              ansible.builtin.include_tasks: tasks/run_role_with_clear_facts.yml
+              vars:
+                firewall_transactional_update_reboot_ok: null
+
+            - name: Mark null transactional_update_reboot_ok accepted
+              ansible.builtin.set_fact:
+                __invalid_input_tu_reboot_null_ok: true
+          rescue:
+            - name: Fail if null transactional_update_reboot_ok is rejected
+              ansible.builtin.fail:
+                msg: >-
+                  The role rejected firewall_transactional_update_reboot_ok
+                  set to null ({{ __invalid_input_failure_messages }})
+                  instead of treating it the same as unset
+
+        - name: Assert null transactional_update_reboot_ok behaves like unset
+          ansible.builtin.assert:
+            that:
+              - __invalid_input_tu_reboot_null_ok | default(false)
+            fail_msg: >-
+              The role should accept firewall_transactional_update_reboot_ok
+              set to null and treat it the same as unset instead of
+              rejecting it
 
         # --- module argument validation (invalid choice / type) ---
 
@@ -276,6 +313,7 @@
             __invalid_input_firewall_bad_key_failed:
             __invalid_input_tu_reboot_type_failed:
             __invalid_input_tu_reboot_int_failed:
+            __invalid_input_tu_reboot_null_ok:
             __invalid_input_state_failed:
             __invalid_input_target_failed:
             __invalid_input_previous_failed:
