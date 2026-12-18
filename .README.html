@@ -367,9 +367,9 @@ class="sourceCode json"><code class="sourceCode json"><span id="cb4-1"><a href="
 </tr>
 <tr>
 <td><code>firewall_transactional_update_reboot_ok</code></td>
-<td>raw</td>
-<td><code>null</code></td>
-<td><code>true</code>, <code>false</code>, or <code>null</code></td>
+<td>bool</td>
+<td>Not set</td>
+<td><code>true</code>, <code>false</code></td>
 </tr>
 </tbody>
 </table>
@@ -1064,7 +1064,8 @@ proceed with the reboot if firewall_transactional_update_reboot_ok is
 set to true. If set to false, the role will notify the user that a
 reboot is required, allowing for custom handling of the reboot
 requirement. If this variable is not set, the role will fail to ensure
-the reboot requirement is not overlooked.</p>
+the reboot requirement is not overlooked. Setting it to
+<code>null</code> is treated the same as leaving it unset.</p>
 <div class="sourceCode" id="cb52"><pre
 class="sourceCode yaml"><code class="sourceCode yaml"><span id="cb52-1"><a href="#cb52-1" aria-hidden="true" tabindex="-1"></a><span class="fu">firewall_transactional_update_reboot_ok</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div>
 <h1 id="examples-of-options">Examples of Options</h1>

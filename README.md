@@ -131,7 +131,7 @@ Validation is enforced by `meta/argument_specs.yml` and
 |----------|------|---------|-----------------|
 | `firewall` | raw | `[]` | A list of dicts, a single dict, or `null` |
 | `firewall_disable_conflicting_services` | bool | `false` | `true`, `false` |
-| `firewall_transactional_update_reboot_ok` | raw | `null` | `true`, `false`, or `null` |
+| `firewall_transactional_update_reboot_ok` | bool | Not set | `true`, `false` |
 
 ```yaml
 - name: Example role usage
@@ -943,7 +943,7 @@ might cause temporary service failures with new connections during the operation
 
 ### firewall_transactional_update_reboot_ok
 
-This variable is used to handle reboots required by transactional updates. If a transactional update requires a reboot, the role will proceed with the reboot if firewall_transactional_update_reboot_ok is set to true. If set to false, the role will notify the user that a reboot is required, allowing for custom handling of the reboot requirement. If this variable is not set, the role will fail to ensure the reboot requirement is not overlooked.
+This variable is used to handle reboots required by transactional updates. If a transactional update requires a reboot, the role will proceed with the reboot if firewall_transactional_update_reboot_ok is set to true. If set to false, the role will notify the user that a reboot is required, allowing for custom handling of the reboot requirement. If this variable is not set, the role will fail to ensure the reboot requirement is not overlooked. Setting it to `null` is treated the same as leaving it unset.
 
 ```yaml
 firewall_transactional_update_reboot_ok: true

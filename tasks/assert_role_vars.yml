@@ -170,7 +170,7 @@
   ansible.builtin.assert:
     that:
       - >-
-        (firewall_transactional_update_reboot_ok is none)
+        (firewall_transactional_update_reboot_ok | d(none) is none)
         or (firewall_transactional_update_reboot_ok is sameas true)
         or (firewall_transactional_update_reboot_ok is sameas false)
     fail_msg: >-
